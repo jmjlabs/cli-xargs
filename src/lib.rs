@@ -3,6 +3,9 @@ use std::process::Command;
 use std::sync::{Arc, Mutex};
 use std::thread;
 
+#[cfg(feature = "wasm")]
+pub mod wasm;
+
 #[derive(Debug, Clone)]
 pub struct XargsOptions {
     pub program: String,

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>cli-xargs — Batch & Placeholder Invocation Planner | @jmjlabs</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <div class="eyebrow">@jmjlabs // CLI Utilities (Rust + WebAssembly Sandbox)</div>
+      <h1>cli-xargs</h1>
+      <p class="subtitle">Runs <code>cli-xargs</code>'s real quote/NUL tokenizer and invocation builder (<code>-n</code>, <code>-I</code>, <code>-P</code>, <code>-0</code>, <code>-t</code>) and shows simulated worker-pool dispatch.</p>
+    </div>
+    <div id="wasmStatus" class="runtime-badge">Booting Rust WASM Runtime...</div>
+  </header>
+
+  <main class="grid-layout">
+    <section class="panel">
+      <div class="panel-title"><span>Input Items &amp; Flags</span><span>Simulated Worker Pool</span></div>
+      <div class="preset-bar">
+        <button type="button" data-preset="batch">-n 2 Batching</button>
+        <button type="button" data-preset="replace">-I {} Placeholder</button>
+        <button type="button" data-preset="nul">-0 NUL-Delimited</button>
+      </div>
+      <div class="field-group">
+        <label for="cmdInput">Target Command</label>
+        <input id="cmdInput" type="text" value="echo processing" />
+      </div>
+      <div class="inline-fields">
+        <div class="field-group">
+          <label for="maxArgs">Max Args (-n, 0=all)</label>
+          <input id="maxArgs" type="number" min="0" value="2" />
+        </div>
+        <div class="field-group">
+          <label for="maxProcs">Workers (-P)</label>
+          <input id="maxProcs" type="number" min="1" max="16" value="2" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="replaceStr">Placeholder (-I, optional)</label>
+        <input id="replaceStr" type="text" placeholder="{}" />
+      </div>
+      <div class="field-group">
+        <div class="flags-row">
+          <label class="flag-chip"><input type="checkbox" id="flag0" /> -0 NUL (\0)</label>
+          <label class="flag-chip"><input type="checkbox" id="flagT" checked /> -t trace worker</label>
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="inputText">stdin Items</label>
+        <textarea id="inputText" spellcheck="false">alpha "beta gamma" delta epsilon zeta</textarea>
+      </div>
+      <button id="runBtn" type="button" class="btn-primary">Plan Invocations</button>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title"><span>Generated Invocations</span><span id="batchBadge">0 batches</span></div>
+      <div id="terminalOut" class="terminal-box">Waiting for Rust WASM runtime...</div>
+      <div class="metrics-grid">
+        <div class="metric-card"><div class="metric-label">Items Parsed</div><div id="mItems" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">Invocations</div><div id="mBatches" class="metric-val">0</div></div>
+        <div class="metric-card"><div class="metric-label">Workers Active</div><div id="mWorkers" class="metric-val">0</div></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span>Jinto Josan — Independent Solution Architect &amp; Systems Engineer</span>
+    <span><a href="https://github.com/jmjlabs/cli-xargs">github.com/jmjlabs/cli-xargs</a> &middot; <a href="https://jinto-josan.github.io">jinto-josan.github.io</a></span>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
