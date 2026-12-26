@@ -38,7 +38,8 @@ pub fn plan_xargs(
     } else {
         stdin_text.to_string()
     };
-    let items = parse_input_items(Cursor::new(normalized.as_bytes()), null_delimited).unwrap_or_default();
+    let items =
+        parse_input_items(Cursor::new(normalized.as_bytes()), null_delimited).unwrap_or_default();
 
     let mut parts: Vec<String> = command.split_whitespace().map(String::from).collect();
     let program = if parts.is_empty() {

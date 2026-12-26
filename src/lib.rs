@@ -113,28 +113,30 @@ pub fn execute_batches(invocations: Vec<Vec<String>>, opts: &XargsOptions) -> i3
         let program = opts.program.clone();
         let trace = opts.trace;
 
-        handles.push(thread::spawn(move || loop {
-            let next_args = {
-                let mut guard = q.lock().unwrap();
-                guard.next()
-            };
-            let Some(args) = next_args else { break };
+        handles.push(thread::spawn(move || {
+            loop {
+                let next_args = {
+                    let mut guard = q.lock().unwrap();
+                    guard.next()
+                };
+                let Some(args) = next_args else { break };
 
-            if trace {
-                eprintln!("{} {}", program, args.join(" "));
-            }
-
-            match Command::new(&program).args(&args).status() {
-                Ok(status) => {
-                    if !status.success() {
-                        let mut c = code_lock.lock().unwrap();
-                        *c = 123;
-                    }
+                if trace {
+                    eprintln!("{} {}", program, args.join(" "));
                 }
-                Err(err) => {
-                    eprintln!("cli-xargs: {program}: {err}");
-                    let mut c = code_lock.lock().unwrap();
-                    *c = 127;
+
+                match Command::new(&program).args(&args).status() {
+                    Ok(status) => {
+                        if !status.success() {
+                            let mut c = code_lock.lock().unwrap();
+                            *c = 123;
+                        }
+                    }
+                    Err(err) => {
+                        eprintln!("cli-xargs: {program}: {err}");
+                        let mut c = code_lock.lock().unwrap();
+                        *c = 127;
+                    }
                 }
             }
         }));
@@ -154,7 +156,7 @@ mod tests {
 
     #[test]
     fn parses_whitespace_quoted_and_nul_inputs() {
-        let items = parse_input_items(Cursor::new("a "b c" d\n"), false).unwrap();
+        let items = parse_input_items(Cursor::new("a \"b c\" d\n"), false).unwrap();
         assert_eq!(items, vec!["a", "b c", "d"]);
 
         let nul_items = parse_input_items(Cursor::new(b"one two\0three\0"), true).unwrap();

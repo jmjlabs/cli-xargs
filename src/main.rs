@@ -5,7 +5,11 @@ use clap::Parser;
 use cli_xargs::{XargsOptions, build_invocations, execute_batches, parse_input_items};
 
 #[derive(Parser, Debug)]
-#[command(name = "cli-xargs", version, about = "Build and execute command lines from standard input")]
+#[command(
+    name = "cli-xargs",
+    version,
+    about = "Build and execute command lines from standard input"
+)]
 struct Cli {
     /// Use at most MAX_ARGS arguments per command line
     #[arg(short = 'n', long = "max-args")]
