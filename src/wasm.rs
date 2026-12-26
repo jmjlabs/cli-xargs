@@ -86,7 +86,7 @@ pub fn plan_xargs(
     };
 
     format!(
-        "{\"items\":{},\"batches\":{},\"workers\":{},\"report\":\"{}\"}",
+        "{{\"items\":{},\"batches\":{},\"workers\":{},\"report\":\"{}\"}}",
         items.len(),
         invocations.len(),
         workers,
